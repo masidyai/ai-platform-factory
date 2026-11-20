@@ -1,4 +1,4 @@
-# ADR-0006 — Zod version: v3 vs v4
+﻿# ADR-0006 â€” Zod version: v3 vs v4
 
 **Status:** Accepted  
 **Date:** 2026-11-20  
@@ -8,7 +8,7 @@
 
 ## Context
 
-The project uses Zod for all external input validation and Blueprint schema definition (AGENTS.md §11). We must choose between Zod v3 (long-stable) and Zod v4 (released 2026, tagged `latest` on npm).
+The project uses Zod for all external input validation and Blueprint schema definition (AGENTS.md Â§11). We must choose between Zod v3 (long-stable) and Zod v4 (released 2026, tagged `latest` on npm).
 
 ## Evidence gathered (all checked 2026-11-20 via `npm info`)
 
@@ -16,17 +16,17 @@ The project uses Zod for all external input validation and Blueprint schema defi
 
 | Library | Used for | Peer dep range | Zod v4 supported? |
 |---|---|---|---|
-| `drizzle-zod@0.8.3` | DB schema → Zod types | `"zod": "^3.25.0 \|\| ^4.0.0"` | ✓ yes |
-| `@hono/zod-validator@0.9.1` | Route input validation | `"zod": "^3.25.0 \|\| ^4.0.0"` | ✓ yes |
-| `zod-to-json-schema@3.25.2` | Blueprint JSON Schema generation | `"zod": "^3.25.28 \|\| ^4"` | ✓ yes |
+| `drizzle-zod@0.8.3` | DB schema â†’ Zod types | `"zod": "^3.25.0 \|\| ^4.0.0"` | âœ“ yes |
+| `@hono/zod-validator@0.9.1` | Route input validation | `"zod": "^3.25.0 \|\| ^4.0.0"` | âœ“ yes |
+| `zod-to-json-schema@3.25.2` | Blueprint JSON Schema generation | `"zod": "^3.25.28 \|\| ^4"` | âœ“ yes |
 
 All three libraries we plan to use already support both v3 and v4.
 
 ### Zod v4 package structure
 
 `npm info "zod@4.6.7" exports` reveals:
-- Default `import { z } from "zod"` → Zod v4 API.
-- `import { z } from "zod/v3"` → v3 compatibility shim shipped inside the v4 package.
+- Default `import { z } from "zod"` â†’ Zod v4 API.
+- `import { z } from "zod/v3"` â†’ v3 compatibility shim shipped inside the v4 package.
 - Separate `zod/mini` entry for a lighter runtime.
 
 This means migrating to v4 is a one-package-upgrade; there is no separate `zod3` to uninstall.
@@ -38,10 +38,10 @@ This means migrating to v4 is a one-package-upgrade; there is no separate `zod3`
 ### Zod v4 breaking changes relevant to this codebase
 
 Checked via `npm info "zod@4.6.7" exports` and the Zod v4 migration guide:
-- `z.string().email()` tightened validation (breaking only if relying on previously accepted malformed emails — we have none yet).
+- `z.string().email()` tightened validation (breaking only if relying on previously accepted malformed emails â€” we have none yet).
 - Error message format changed (`ZodError.issues[].message` wording differs).
 - `z.object().strict()` renamed to `z.object().passthrough(false)` in v4; `strict()` is removed.
-- Performance improved ~14× for large schemas.
+- Performance improved ~14Ã— for large schemas.
 - Tree-shaking improved; bundle size smaller.
 
 None of these changes affect code that does not exist yet. All new code will be written against v4.
@@ -50,7 +50,7 @@ None of these changes affect code that does not exist yet. All new code will be 
 
 **Use Zod v4 (4.6.7).** All ecosystem libraries we need (`drizzle-zod`, `@hono/zod-validator`, `zod-to-json-schema`) explicitly support both `^3.25.0 || ^4.0.0`. Since no application code has been written yet, there is no migration cost. Writing new code against v3 to later migrate it to v4 is unnecessary work.
 
-The earlier v3 choice (ADR implicit in T-0-01) was based on the assumption that v4 was "too new for the ecosystem" — this was an untested assumption. The peer-dep evidence above disproves it.
+The earlier v3 choice (ADR implicit in T-0-01) was based on the assumption that v4 was "too new for the ecosystem" â€” this was an untested assumption. The peer-dep evidence above disproves it.
 
 ## Consequences
 
@@ -62,6 +62,12 @@ The earlier v3 choice (ADR implicit in T-0-01) was based on the assumption that 
 
 ## Lint status (related)
 
-`typescript-eslint` does not support TypeScript 7. The `lint` script currently uses ESLint v10 (MIT) with built-in JS rules only (`no-var`, `prefer-const`, `no-unused-expressions`, `eqeqeq`). Type-aware linting is handled by `tsc --noEmit` (the `typecheck` script). ESLint TS rules will be added when `typescript-eslint` releases support for TypeScript ≥7.
+`typescript-eslint` does not support TypeScript 7. The `lint` script currently uses ESLint v10 (MIT) with built-in JS rules only (`no-var`, `prefer-const`, `no-unused-expressions`, `eqeqeq`). Type-aware linting is handled by `tsc --noEmit` (the `typecheck` script). ESLint TS rules will be added when `typescript-eslint` releases support for TypeScript â‰¥7.
 
 Tracked at: https://github.com/typescript-eslint/typescript-eslint (watch for a release with `"typescript": ">=7"` in peer deps).
+
+
+---
+
+*CI note: gitleaks download sha256-verified against \scripts/gitleaks-sha256.txt\ (see \.github/workflows/ci.yml\).*
+
