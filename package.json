@@ -7,7 +7,9 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
-    "licenses:check": "node scripts/check-licenses.mjs"
+    "licenses:check": "node scripts/check-licenses.mjs",
+    "encoding:check": "node scripts/check-text-encoding.mjs",
+    "deploy:kernel": "pnpm --filter @ai-platform/kernel exec wrangler deploy"
   },
   "devDependencies": {
     "typescript": "7.0.2",

@@ -1,0 +1,21 @@
+{
+  "name": "dev-kernel",
+  "main": "core/kernel/src/index.ts",
+  "compatibility_date": "2026-11-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "CONTROL_PLANE_DB",
+      "database_name": "dev-control-plane",
+      "database_id": "local"
+    },
+    {
+      "binding": "TENANT_DB_TEMPLATE",
+      "database_name": "dev-tenant-template",
+      "database_id": "local"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "dev"
+  }
+}
