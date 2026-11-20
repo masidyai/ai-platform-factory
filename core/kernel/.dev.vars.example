@@ -1,0 +1,7 @@
+# Copy this to .dev.vars for local development. Never commit .dev.vars.
+# See docs/secrets.md for the full secrets register.
+
+ENVIRONMENT=dev
+SESSION_SIGNING_KEY=replace-with-a-local-dev-only-32-byte-hex-string
+APPROVAL_LINK_SIGNING_KEY=replace-with-a-local-dev-only-32-byte-hex-string
+MASTER_KEY=replace-with-a-local-dev-only-32-byte-hex-string

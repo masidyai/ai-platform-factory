@@ -1,0 +1,5 @@
+---
+description: Project rules
+alwaysApply: true
+---
+Follow all rules in AGENTS.md at the repository root. They are mandatory.

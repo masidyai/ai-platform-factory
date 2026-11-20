@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "brand": "Masidy",
+  "locale": "ar",
+  "direction": "rtl",
+  "defaultMode": "dark",
+  "palette": {
+    "ink": "#181818",
+    "paper": "#EEEDE9",
+    "mint": "#31EDAE",
+    "mintDeep": "#087F5B",
+    "amber": "#F59E0B"
+  },
+  "dark": {
+    "background": "#181818",
+    "foreground": "#EEEDE9",
+    "primary": "#31EDAE",
+    "primaryForeground": "#181818",
+    "secondary": "#242424",
+    "secondaryForeground": "#EEEDE9",
+    "accent": "#F59E0B",
+    "accentForeground": "#181818",
+    "muted": "#202020",
+    "mutedForeground": "#A3A3A0",
+    "border": "#3A3A3A",
+    "success": "#31EDAE",
+    "danger": "#F87171",
+    "warning": "#FBBF24",
+    "decision": "#F59E0B",
+    "decisionForeground": "#181818"
+  },
+  "light": {
+    "background": "#FFFFFF",
+    "foreground": "#181818",
+    "primary": "#087F5B",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#F5F4F0",
+    "secondaryForeground": "#181818",
+    "accent": "#F59E0B",
+    "accentForeground": "#181818",
+    "muted": "#F5F4F0",
+    "mutedForeground": "#5A5A56",
+    "border": "#DADAD5",
+    "success": "#15803D",
+    "danger": "#B91C1C",
+    "warning": "#B45309",
+    "decision": "#F59E0B",
+    "decisionForeground": "#181818"
+  },
+  "typography": {
+    "headingFont": "Cairo",
+    "bodyFont": "Tajawal",
+    "baseSize": 16,
+    "scale": 1.25,
+    "wordmarkFont": "custom (see logo files; original font name unknown)"
+  },
+  "shape": { "radius": "lg" },
+  "density": "comfortable",
+  "notes": {
+    "source": "Colors sampled from the uploaded Masidy logo: background #181818, off-white #EEEDE9, mint #31EDAE.",
+    "mintRule": "Mint (#31EDAE) on white has contrast ~1.5 and FAILS. Use it only on dark surfaces. On light surfaces use mintDeep (#087F5B).",
+    "decisionColor": "Amber is reserved for 'needs your decision' states (pending approvals, unresolved policies). Not decoration.",
+    "contrast": "Checked WCAG ratios: mint on ink 11.72; paper on ink 15.16; ink on mint 11.72; amber on ink 8.27; muted on ink 7.02; white on mintDeep 5.0; mintDeep on light surface 4.55; danger-dark on ink 6.42. Borders are decorative and not text.",
+    "fonts": "Verify Cairo/Tajawal licenses (expected SIL OFL) before bundling; record in docs/licenses.md."
+  }
+}

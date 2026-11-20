@@ -1,0 +1,8 @@
+packages:
+  - "core/*"
+  - "platform-agents/*"
+  - "tools/*"
+  - "blueprints/*"
+allowBuilds:
+  esbuild: true
+  workerd: true

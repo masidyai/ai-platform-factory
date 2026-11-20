@@ -1,0 +1,55 @@
+{
+  // Base configuration. Environments (staging, prod) extend this.
+  // Dev runs with `wrangler dev` using local bindings by default.
+  "name": "dev-kernel",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Local dev: use local D1. No real data.
+  "d1_databases": [
+    {
+      "binding": "CONTROL_PLANE_DB",
+      "database_name": "dev-control-plane",
+      "database_id": "local"
+    },
+    {
+      "binding": "TENANT_DB_TEMPLATE",
+      "database_name": "dev-tenant-template",
+      "database_id": "local"
+    }
+  ],
+
+  "vars": {
+    "ENVIRONMENT": "dev"
+  },
+
+  "env": {
+    "staging": {
+      "name": "staging-kernel",
+      "vars": {
+        "ENVIRONMENT": "staging"
+      },
+      "d1_databases": [
+        {
+          "binding": "CONTROL_PLANE_DB",
+          "database_name": "staging-control-plane",
+          "database_id": "REPLACE_WITH_STAGING_CONTROL_PLANE_DB_ID"
+        }
+      ]
+    },
+    "prod": {
+      "name": "prod-kernel",
+      "vars": {
+        "ENVIRONMENT": "prod"
+      },
+      "d1_databases": [
+        {
+          "binding": "CONTROL_PLANE_DB",
+          "database_name": "prod-control-plane",
+          "database_id": "REPLACE_WITH_PROD_CONTROL_PLANE_DB_ID"
+        }
+      ]
+    }
+  }
+}
