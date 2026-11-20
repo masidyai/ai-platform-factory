@@ -50,6 +50,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Text encoding
+        run: pnpm encoding:check
+
       - name: Tests (Workers runtime)
         run: pnpm test
 
