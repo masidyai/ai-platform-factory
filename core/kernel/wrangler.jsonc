@@ -3,7 +3,7 @@
   // Dev runs with `wrangler dev` using local bindings by default.
   "name": "dev-kernel",
   "main": "src/index.ts",
-  "compatibility_date": "2025-01-01",
+  "compatibility_date": "2026-11-18",
   "compatibility_flags": ["nodejs_compat"],
 
   // Local dev: use local D1. No real data.

@@ -15,12 +15,28 @@ const ALLOWED = new Set([
 // Dev-only exceptions: transitive toolchain deps that cannot be removed.
 // These are NEVER allowed in production dependency trees (--prod check).
 // Format: prefix string (matched with startsWith) -> { license, reason, reviewedAt }
+//
+// PENDING HUMAN APPROVAL (marked below): LGPL-3.0 entries require explicit sign-off
+// per AGENTS.md §12 and §13 before they can be treated as approved.
 const DEV_EXCEPTIONS = [
   {
     prefix: "lightningcss",
     license: "MPL-2.0",
     reason: "Transitive dep of vite/wrangler/vitest toolchain. MPL-2.0 is file-level copyleft; we do not modify or fork these files. No effect on our application code.",
     reviewedAt: "2026-11-20",
+    approved: true,
+  },
+  // AWAITING HUMAN APPROVAL — do not set approved:true until owner confirms.
+  // @img/sharp-libvips-* are optional platform-native binaries inside wrangler's image
+  // resizing toolchain. We do not modify, link against, or ship them in our product.
+  // LGPL-3.0 is on the AGENTS.md §12 forbidden list; adding this exception requires
+  // explicit human sign-off (AGENTS.md §13). See T-0-01 second-review discussion.
+  {
+    prefix: "@img/sharp-libvips-",
+    license: "LGPL-3.0-or-later",
+    reason: "Optional platform-native binary inside wrangler's sharp dep. Not shipped in product. AWAITING HUMAN APPROVAL.",
+    reviewedAt: "PENDING",
+    approved: false,
   },
 ];
 
@@ -37,7 +53,7 @@ for (const [license, pkgs] of Object.entries(byLicense)) {
   if (ok) continue;
 
   for (const p of pkgs) {
-    if (!isProd && DEV_EXCEPTIONS.some((e) => p.name.startsWith(e.prefix))) continue;
+    if (!isProd && DEV_EXCEPTIONS.some((e) => e.approved && p.name.startsWith(e.prefix))) continue;
     bad.push(`${p.name} (${license})`);
   }
 }
